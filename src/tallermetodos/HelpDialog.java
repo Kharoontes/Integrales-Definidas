@@ -92,7 +92,8 @@ public class HelpDialog extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("                                             Formulas y Ejemplos");
+        setTitle("Formulas y Ejemplos");
+        setAlwaysOnTop(true);
         setBackground(new java.awt.Color(255, 102, 102));
         setModal(true);
         setResizable(false);
@@ -110,6 +111,7 @@ public class HelpDialog extends javax.swing.JDialog {
         editorPanehtml.setFont(new java.awt.Font("Tahoma", 1, 12)); // NOI18N
         editorPanehtml.setForeground(new java.awt.Color(255, 255, 255));
         editorPanehtml.setText(htmlString);
+        editorPanehtml.setOpaque(false);
         jScrollPane1.setViewportView(editorPanehtml);
 
         jLabel1.setFont(jLabel1.getFont().deriveFont(jLabel1.getFont().getStyle() | java.awt.Font.BOLD, jLabel1.getFont().getSize()+20));
@@ -141,14 +143,14 @@ public class HelpDialog extends javax.swing.JDialog {
                         .addGap(10, 10, 10)
                         .addComponent(jLabel1)
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 236, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel2))
-                .addContainerGap(31, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 580, 410));
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 580, 330));
 
-        setSize(new java.awt.Dimension(594, 449));
+        setSize(new java.awt.Dimension(594, 351));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
     // Variables declaration - do not modify//GEN-BEGIN:variables

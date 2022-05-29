@@ -36,12 +36,6 @@ public class UserInterfas extends javax.swing.JFrame {
     private void initComponents() {
 
         buttonGroupMetodo = new javax.swing.ButtonGroup();
-        panelMetodo = new javax.swing.JPanel();
-        rbSimpson1_3 = new javax.swing.JRadioButton();
-        rbSimpson3_8 = new javax.swing.JRadioButton();
-        rbBoole = new javax.swing.JRadioButton();
-        rbTrapezoidal = new javax.swing.JRadioButton();
-        rbSimpson_abierto = new javax.swing.JRadioButton();
         btCalcular1 = new javax.swing.JButton();
         btCalcular = new javax.swing.JButton();
         tfFuncion = new javax.swing.JTextField();
@@ -63,8 +57,18 @@ public class UserInterfas extends javax.swing.JFrame {
         tfN = new javax.swing.JTextField();
         btAyuda = new javax.swing.JButton();
         Exitbtn = new javax.swing.JButton();
-        degradado = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
+        panelMetodo = new javax.swing.JPanel();
+        rbSimpson1_3 = new javax.swing.JRadioButton();
+        rbSimpson3_8 = new javax.swing.JRadioButton();
+        rbBoole = new javax.swing.JRadioButton();
+        rbTrapezoidal = new javax.swing.JRadioButton();
+        rbSimpson_abierto = new javax.swing.JRadioButton();
+        degradado = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        tfSumatoria = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        tfResultado = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Calculadora de Integrales Definidas");
@@ -74,6 +78,232 @@ public class UserInterfas extends javax.swing.JFrame {
         setName("Form"); // NOI18N
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btCalcular1.setBackground(new java.awt.Color(255, 0, 0));
+        btCalcular1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btCalcular1.setForeground(new java.awt.Color(255, 255, 255));
+        btCalcular1.setMnemonic('c');
+        btCalcular1.setText("Borrar todo");
+        btCalcular1.setToolTipText("Hallar intergal.");
+        btCalcular1.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btCalcular1.setFocusPainted(false);
+        btCalcular1.setFocusable(false);
+        btCalcular1.setName("btCalcular1"); // NOI18N
+        btCalcular1.setOpaque(true);
+        btCalcular1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btNuevoActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btCalcular1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 280, 86, 37));
+
+        btCalcular.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btCalcular.setMnemonic('c');
+        btCalcular.setText("Solucion");
+        btCalcular.setToolTipText("Hallar intergal.");
+        btCalcular.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED, java.awt.Color.white, java.awt.Color.white, null, java.awt.Color.white));
+        btCalcular.setName("btCalcular"); // NOI18N
+        btCalcular.setOpaque(true);
+        btCalcular.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btCalcularActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btCalcular, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 280, 86, 37));
+
+        tfFuncion.setFont(new java.awt.Font("Trebuchet MS", 1, 11)); // NOI18N
+        tfFuncion.setName("tfFuncion"); // NOI18N
+        tfFuncion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tfFuncionActionPerformed(evt);
+            }
+        });
+        getContentPane().add(tfFuncion, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 150, 200, -1));
+
+        lbIntegral.setFont(new java.awt.Font("Arial", 1, 48)); // NOI18N
+        lbIntegral.setIcon(new javax.swing.ImageIcon(getClass().getResource("/10 resize integral.png"))); // NOI18N
+        lbIntegral.setName("lbIntegral"); // NOI18N
+        getContentPane().add(lbIntegral, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, -1, 70));
+
+        tfB.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
+        tfB.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        tfB.setToolTipText("");
+        tfB.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        tfB.setName("tfB"); // NOI18N
+        getContentPane().add(tfB, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 20, 20));
+        tfB.getAccessibleContext().setAccessibleName("");
+
+        tfA.setFont(new java.awt.Font("Trebuchet MS", 0, 10)); // NOI18N
+        tfA.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        tfA.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        tfA.setName("tfA"); // NOI18N
+        getContentPane().add(tfA, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 190, 20, 20));
+
+        jLabel3.setFont(new java.awt.Font("Arial Black", 0, 18)); // NOI18N
+        jLabel3.setText("A");
+        jLabel3.setName("jLabel3"); // NOI18N
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 190, -1, -1));
+
+        jLabel4.setFont(new java.awt.Font("Arial Black", 0, 18)); // NOI18N
+        jLabel4.setText("B");
+        jLabel4.setName("jLabel4"); // NOI18N
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, -1, -1));
+
+        lbDelta.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lbDelta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resize delta.png"))); // NOI18N
+        lbDelta.setFocusable(false);
+        lbDelta.setName("lbDelta"); // NOI18N
+        getContentPane().add(lbDelta, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 100, -1, 40));
+
+        tfDelta.setEditable(false);
+        tfDelta.setFont(new java.awt.Font("Trebuchet MS", 1, 11)); // NOI18N
+        tfDelta.setName("tfDelta"); // NOI18N
+        getContentPane().add(tfDelta, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 110, 50, -1));
+
+        lbdx.setIcon(new javax.swing.ImageIcon(getClass().getResource("/dx image.png"))); // NOI18N
+        lbdx.setName("lbdx"); // NOI18N
+        getContentPane().add(lbdx, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 140, -1, -1));
+
+        fondo.setBackground(new java.awt.Color(51, 102, 255));
+        fondo.setAutoscrolls(true);
+        fondo.setFocusTraversalPolicyProvider(true);
+        fondo.setInheritsPopupMenu(true);
+        fondo.setName("fondo"); // NOI18N
+        fondo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        scrollPaneDesarrollo.setBackground(new java.awt.Color(255, 238, 96));
+        scrollPaneDesarrollo.setBorder(javax.swing.BorderFactory.createTitledBorder("Tabla"));
+        scrollPaneDesarrollo.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+        scrollPaneDesarrollo.setAlignmentX(1.0F);
+        scrollPaneDesarrollo.setAlignmentY(1.0F);
+        scrollPaneDesarrollo.setAutoscrolls(true);
+        scrollPaneDesarrollo.setDebugGraphicsOptions(javax.swing.DebugGraphics.NONE_OPTION);
+        scrollPaneDesarrollo.setName("scrollPaneDesarrollo"); // NOI18N
+
+        tableResultado.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Xi", "f(x)", "Resultado"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tableResultado.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        tableResultado.setName("tableResultado"); // NOI18N
+        tableResultado.getTableHeader().setReorderingAllowed(false);
+        scrollPaneDesarrollo.setViewportView(tableResultado);
+        if (tableResultado.getColumnModel().getColumnCount() > 0) {
+            tableResultado.getColumnModel().getColumn(0).setPreferredWidth(190);
+            tableResultado.getColumnModel().getColumn(1).setPreferredWidth(205);
+            tableResultado.getColumnModel().getColumn(2).setPreferredWidth(250);
+        }
+
+        fondo.add(scrollPaneDesarrollo, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 70, 620, 360));
+
+        titulo.setFont(new java.awt.Font("Grtsk Peta", 1, 18)); // NOI18N
+        titulo.setForeground(new java.awt.Color(255, 255, 255));
+        titulo.setText("CALCULADORA DE");
+        titulo.setName("titulo"); // NOI18N
+        fondo.add(titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 210, -1));
+
+        titulo1.setFont(new java.awt.Font("Grtsk Peta", 1, 18)); // NOI18N
+        titulo1.setForeground(new java.awt.Color(255, 255, 255));
+        titulo1.setText(" INTEGRALES DEFINIDAS");
+        titulo1.setName("titulo1"); // NOI18N
+        fondo.add(titulo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 240, 30));
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bandera de titulo.png"))); // NOI18N
+        jLabel2.setName("jLabel2"); // NOI18N
+        fondo.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 300, 80));
+
+        lbN.setFont(new java.awt.Font("Trebuchet MS", 1, 12)); // NOI18N
+        lbN.setText("interacciones");
+        lbN.setName("lbN"); // NOI18N
+        fondo.add(lbN, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 210, -1, -1));
+
+        tfN.setText("0");
+        tfN.setName("tfN"); // NOI18N
+        fondo.add(tfN, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 210, 53, -1));
+
+        btAyuda.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btAyuda.setIcon(new javax.swing.ImageIcon(getClass().getResource("/informacion.png"))); // NOI18N
+        btAyuda.setMnemonic('a');
+        btAyuda.setToolTipText("Ayuda");
+        btAyuda.setAlignmentX(5.0F);
+        btAyuda.setAlignmentY(5.0F);
+        btAyuda.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        btAyuda.setBorderPainted(false);
+        btAyuda.setContentAreaFilled(false);
+        btAyuda.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        btAyuda.setFocusable(false);
+        btAyuda.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btAyuda.setMaximumSize(new java.awt.Dimension(12, 12));
+        btAyuda.setMinimumSize(new java.awt.Dimension(12, 12));
+        btAyuda.setName("btAyuda"); // NOI18N
+        btAyuda.setPreferredSize(new java.awt.Dimension(30, 30));
+        btAyuda.setRequestFocusEnabled(false);
+        btAyuda.setRolloverEnabled(false);
+        btAyuda.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btAyudaActionPerformed(evt);
+            }
+        });
+        fondo.add(btAyuda, new org.netbeans.lib.awtextra.AbsoluteConstraints(870, 10, -1, -1));
+
+        Exitbtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logout.png"))); // NOI18N
+        Exitbtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        Exitbtn.setBorderPainted(false);
+        Exitbtn.setContentAreaFilled(false);
+        Exitbtn.setFocusPainted(false);
+        Exitbtn.setMaximumSize(new java.awt.Dimension(12, 12));
+        Exitbtn.setMinimumSize(new java.awt.Dimension(12, 12));
+        Exitbtn.setName("Exitbtn"); // NOI18N
+        Exitbtn.setPreferredSize(new java.awt.Dimension(15, 15));
+        Exitbtn.setRequestFocusEnabled(false);
+        Exitbtn.setRolloverEnabled(false);
+        Exitbtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ExitbtnActionPerformed(evt);
+            }
+        });
+        fondo.add(Exitbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 10, 33, 30));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/int.opacity.png"))); // NOI18N
+        jLabel1.setText("jLabel1");
+        jLabel1.setName("jLabel1"); // NOI18N
+        fondo.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -100, 1280, 240));
 
         panelMetodo.setBackground(new java.awt.Color(255, 238, 96));
         panelMetodo.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(), "Metodos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Trebuchet MS", 1, 11))); // NOI18N
@@ -174,212 +404,34 @@ public class UserInterfas extends javax.swing.JFrame {
                 .addGap(6, 6, 6))
         );
 
-        getContentPane().add(panelMetodo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 370, -1, 130));
+        fondo.add(panelMetodo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 330, -1, 150));
         panelMetodo.getAccessibleContext().setAccessibleDescription("");
-
-        btCalcular1.setBackground(new java.awt.Color(255, 0, 0));
-        btCalcular1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btCalcular1.setForeground(new java.awt.Color(255, 255, 255));
-        btCalcular1.setMnemonic('c');
-        btCalcular1.setText("Borrar todo");
-        btCalcular1.setToolTipText("Hallar intergal.");
-        btCalcular1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btCalcular1.setBorderPainted(false);
-        btCalcular1.setFocusPainted(false);
-        btCalcular1.setFocusable(false);
-        btCalcular1.setName("btCalcular1"); // NOI18N
-        btCalcular1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btNuevoActionPerformed(evt);
-            }
-        });
-        getContentPane().add(btCalcular1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 280, 86, 37));
-
-        btCalcular.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btCalcular.setMnemonic('c');
-        btCalcular.setText("Solucion");
-        btCalcular.setToolTipText("Hallar intergal.");
-        btCalcular.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1), new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 0, true)));
-        btCalcular.setName("btCalcular"); // NOI18N
-        btCalcular.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btCalcularActionPerformed(evt);
-            }
-        });
-        getContentPane().add(btCalcular, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 280, 86, 37));
-
-        tfFuncion.setFont(new java.awt.Font("Trebuchet MS", 1, 11)); // NOI18N
-        tfFuncion.setName("tfFuncion"); // NOI18N
-        getContentPane().add(tfFuncion, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 150, 200, -1));
-
-        lbIntegral.setFont(new java.awt.Font("Arial", 1, 48)); // NOI18N
-        lbIntegral.setIcon(new javax.swing.ImageIcon(getClass().getResource("/10 resize integral.png"))); // NOI18N
-        lbIntegral.setName("lbIntegral"); // NOI18N
-        getContentPane().add(lbIntegral, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 120, -1, 70));
-
-        tfB.setFont(new java.awt.Font("Tahoma", 0, 10)); // NOI18N
-        tfB.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        tfB.setToolTipText("");
-        tfB.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        tfB.setName("tfB"); // NOI18N
-        getContentPane().add(tfB, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 20, 20));
-        tfB.getAccessibleContext().setAccessibleName("");
-
-        tfA.setFont(new java.awt.Font("Trebuchet MS", 0, 10)); // NOI18N
-        tfA.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        tfA.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        tfA.setName("tfA"); // NOI18N
-        getContentPane().add(tfA, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 190, 20, 20));
-
-        jLabel3.setFont(new java.awt.Font("Arial Black", 0, 18)); // NOI18N
-        jLabel3.setText("A");
-        jLabel3.setName("jLabel3"); // NOI18N
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 190, -1, -1));
-
-        jLabel4.setFont(new java.awt.Font("Arial Black", 0, 18)); // NOI18N
-        jLabel4.setText("B");
-        jLabel4.setName("jLabel4"); // NOI18N
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, -1, -1));
-
-        lbDelta.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lbDelta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resize delta.png"))); // NOI18N
-        lbDelta.setFocusable(false);
-        lbDelta.setName("lbDelta"); // NOI18N
-        getContentPane().add(lbDelta, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 100, -1, 40));
-
-        tfDelta.setEditable(false);
-        tfDelta.setFont(new java.awt.Font("Trebuchet MS", 1, 11)); // NOI18N
-        tfDelta.setName("tfDelta"); // NOI18N
-        getContentPane().add(tfDelta, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 110, 50, -1));
-
-        lbdx.setIcon(new javax.swing.ImageIcon(getClass().getResource("/dx image.png"))); // NOI18N
-        lbdx.setName("lbdx"); // NOI18N
-        getContentPane().add(lbdx, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 140, -1, -1));
-
-        fondo.setBackground(new java.awt.Color(51, 102, 255));
-        fondo.setAutoscrolls(true);
-        fondo.setFocusTraversalPolicyProvider(true);
-        fondo.setInheritsPopupMenu(true);
-        fondo.setName("fondo"); // NOI18N
-        fondo.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        scrollPaneDesarrollo.setBackground(new java.awt.Color(255, 238, 96));
-        scrollPaneDesarrollo.setBorder(javax.swing.BorderFactory.createTitledBorder("Tabla"));
-        scrollPaneDesarrollo.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-        scrollPaneDesarrollo.setAlignmentX(1.0F);
-        scrollPaneDesarrollo.setAlignmentY(1.0F);
-        scrollPaneDesarrollo.setAutoscrolls(true);
-        scrollPaneDesarrollo.setDebugGraphicsOptions(javax.swing.DebugGraphics.NONE_OPTION);
-        scrollPaneDesarrollo.setName("scrollPaneDesarrollo"); // NOI18N
-
-        tableResultado.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "Xi", "f(x)", "Resultado"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        tableResultado.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
-        tableResultado.setName("tableResultado"); // NOI18N
-        tableResultado.getTableHeader().setReorderingAllowed(false);
-        scrollPaneDesarrollo.setViewportView(tableResultado);
-        if (tableResultado.getColumnModel().getColumnCount() > 0) {
-            tableResultado.getColumnModel().getColumn(0).setResizable(false);
-            tableResultado.getColumnModel().getColumn(0).setPreferredWidth(190);
-            tableResultado.getColumnModel().getColumn(1).setResizable(false);
-            tableResultado.getColumnModel().getColumn(1).setPreferredWidth(205);
-            tableResultado.getColumnModel().getColumn(2).setResizable(false);
-            tableResultado.getColumnModel().getColumn(2).setPreferredWidth(190);
-        }
-
-        fondo.add(scrollPaneDesarrollo, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 70, 620, 420));
-
-        titulo.setFont(new java.awt.Font("Grtsk Peta", 1, 18)); // NOI18N
-        titulo.setForeground(new java.awt.Color(255, 255, 255));
-        titulo.setText("CALCULADORA DE");
-        titulo.setName("titulo"); // NOI18N
-        fondo.add(titulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, 210, -1));
-
-        titulo1.setFont(new java.awt.Font("Grtsk Peta", 1, 18)); // NOI18N
-        titulo1.setForeground(new java.awt.Color(255, 255, 255));
-        titulo1.setText(" INTEGRALES DEFINIDAS");
-        titulo1.setName("titulo1"); // NOI18N
-        fondo.add(titulo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 240, 30));
-
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bandera de titulo.png"))); // NOI18N
-        jLabel2.setName("jLabel2"); // NOI18N
-        fondo.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 300, 80));
-
-        lbN.setFont(new java.awt.Font("Trebuchet MS", 1, 12)); // NOI18N
-        lbN.setText("interacciones");
-        lbN.setName("lbN"); // NOI18N
-        fondo.add(lbN, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 210, -1, -1));
-
-        tfN.setText("0");
-        tfN.setName("tfN"); // NOI18N
-        fondo.add(tfN, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 210, 53, -1));
-
-        btAyuda.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btAyuda.setIcon(new javax.swing.ImageIcon(getClass().getResource("/informacion.png"))); // NOI18N
-        btAyuda.setMnemonic('a');
-        btAyuda.setToolTipText("Ayuda");
-        btAyuda.setAlignmentX(5.0F);
-        btAyuda.setAlignmentY(5.0F);
-        btAyuda.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        btAyuda.setBorderPainted(false);
-        btAyuda.setContentAreaFilled(false);
-        btAyuda.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        btAyuda.setFocusable(false);
-        btAyuda.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        btAyuda.setMaximumSize(new java.awt.Dimension(12, 12));
-        btAyuda.setMinimumSize(new java.awt.Dimension(12, 12));
-        btAyuda.setName("btAyuda"); // NOI18N
-        btAyuda.setPreferredSize(new java.awt.Dimension(30, 30));
-        btAyuda.setRequestFocusEnabled(false);
-        btAyuda.setRolloverEnabled(false);
-        btAyuda.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btAyudaActionPerformed(evt);
-            }
-        });
-        fondo.add(btAyuda, new org.netbeans.lib.awtextra.AbsoluteConstraints(870, 10, -1, -1));
-
-        Exitbtn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logout.png"))); // NOI18N
-        Exitbtn.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Exitbtn.setBorderPainted(false);
-        Exitbtn.setContentAreaFilled(false);
-        Exitbtn.setFocusPainted(false);
-        Exitbtn.setMaximumSize(new java.awt.Dimension(12, 12));
-        Exitbtn.setMinimumSize(new java.awt.Dimension(12, 12));
-        Exitbtn.setName("Exitbtn"); // NOI18N
-        Exitbtn.setPreferredSize(new java.awt.Dimension(15, 15));
-        Exitbtn.setRequestFocusEnabled(false);
-        Exitbtn.setRolloverEnabled(false);
-        Exitbtn.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ExitbtnActionPerformed(evt);
-            }
-        });
-        fondo.add(Exitbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 10, 33, 30));
 
         degradado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/decorado.png"))); // NOI18N
         degradado.setName("degradado"); // NOI18N
         fondo.add(degradado, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 330, 613));
         degradado.getAccessibleContext().setAccessibleName("Curvas DEgrade");
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/int.opacity.png"))); // NOI18N
-        jLabel1.setText("jLabel1");
-        jLabel1.setName("jLabel1"); // NOI18N
-        fondo.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, -100, 1280, 240));
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("Sumatoria");
+        jLabel5.setName("jLabel5"); // NOI18N
+        fondo.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 460, -1, -1));
+
+        tfSumatoria.setName("tfSumatoria"); // NOI18N
+        tfSumatoria.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tfSumatoriaActionPerformed(evt);
+            }
+        });
+        fondo.add(tfSumatoria, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 460, 240, -1));
+
+        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel6.setText("Resultado");
+        jLabel6.setName("jLabel6"); // NOI18N
+        fondo.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 460, -1, -1));
+
+        tfResultado.setName("tfResultado"); // NOI18N
+        fondo.add(tfResultado, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 460, 240, -1));
 
         getContentPane().add(fondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 970, 550));
 
@@ -417,8 +469,8 @@ public class UserInterfas extends javax.swing.JFrame {
         tfDelta.setText("");
         tfN.setText("0");
         tfFuncion.setText("");
-//        tfResultado.setText("");
-  //      tfSumatoria.setText("");
+      tfResultado.setText("");
+    tfSumatoria.setText("");
         seleccionarRadioMetodo(1);
         borrarTabla();
     }//GEN-LAST:event_btNuevoActionPerformed
@@ -444,6 +496,14 @@ public class UserInterfas extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(null, "Integrantes" + "\n"+"Jose Novoa "+ "\n"+"Victor Cabria "+ "\n"+"Robert Bohorquez "+ "\n"+"Oskender Arrozola"+ "\n"+"Oscar Julio "+ "\n"+"Esteban Jimenez ");
         System.exit(0);        // TODO add your handling code here:
     }//GEN-LAST:event_ExitbtnActionPerformed
+
+    private void tfFuncionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfFuncionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tfFuncionActionPerformed
+
+    private void tfSumatoriaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfSumatoriaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tfSumatoriaActionPerformed
 
     public void seleccionarRadioMetodo(int index){
         if(index==4 || index == 5){
@@ -523,8 +583,8 @@ public class UserInterfas extends javax.swing.JFrame {
             }
             double integral = ReturnIntegrall.resultadoIntegral(delta, sumatoria, metodo);
             
-            // tfSumatoria.setText(sumatoria+"");
-            // tfResultado.setText(integral+"");
+             tfSumatoria.setText(sumatoria+"");
+             tfResultado.setText(integral+"");
             
         } catch (Exception e) {
             e.printStackTrace();
@@ -623,6 +683,8 @@ public class UserInterfas extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel lbDelta;
     private javax.swing.JLabel lbIntegral;
     private javax.swing.JLabel lbN;
@@ -640,6 +702,8 @@ public class UserInterfas extends javax.swing.JFrame {
     private javax.swing.JTextField tfDelta;
     private javax.swing.JTextField tfFuncion;
     private javax.swing.JTextField tfN;
+    private javax.swing.JTextField tfResultado;
+    private javax.swing.JTextField tfSumatoria;
     private javax.swing.JLabel titulo;
     private javax.swing.JLabel titulo1;
     // End of variables declaration//GEN-END:variables
